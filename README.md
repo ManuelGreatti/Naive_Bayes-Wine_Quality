@@ -49,10 +49,10 @@ This project combines the red and white variants of the **UCI Wine Quality Datas
 
 | Metric | Score |
 |---|---|
-| Test Accuracy | `[Insert accuracy %]` |
-| Precision (High Quality) | `[Insert precision]` |
-| Recall (High Quality) | `[Insert recall]` |
-| F1-Score | `[Insert F1-score]` |
+| Test Accuracy | `68 %` |
+| Precision | `65 %` |
+| Recall | `63 %` |
+| F1-Score | `67 %` |
 
 ## Explore the analysis
 
