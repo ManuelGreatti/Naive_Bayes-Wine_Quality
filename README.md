@@ -1,18 +1,15 @@
 # Naive_Bayes-Wine_Quality
-Binary classification predicting Portuguese "Vinho Verde" wine quality (red &amp; white) using Gaussian Naive Bayes.
 
-# Wine Quality Classification (Gaussian Naive Bayes)
-
-A supervised machine learning project that predicts whether a Portuguese "Vinho Verde" wine (red or white) is of high quality or lower quality based on 11 physicochemical measurements, using **Gaussian Naive Bayes**.
+This supervised machine learning project predicts whether or not a Portuguese "Vinho Verde" wine (red or white) is of high quality or lower quality based on 11 physicochemical measurements, using **Gaussian Naive Bayes**.
 
 ## Dataset
 
-This project combines the red and white variants of the **UCI Wine Quality Dataset** (`winequality-red.csv` and `winequality-white.csv`, semicolon-delimited).
+This project combines the red and white variants of the **UCI Wine Quality Dataset** (`winequality-red.csv` and `winequality-white.csv`).
 
 * **Samples:** 6,497 wines total (1,599 red + 4,898 white)
-* **Features:** 11 continuous numerical physicochemical properties
+* **Features:** 11 continuous numerical properties
 * **Missing Values:** None (`0` NaN values; 151 zero values in `citric acid` are valid measurements)
-* **Target (`quality`):** Originally scored from 0 to 10 (observed range: 3–9), converted into a binary target:
+* **Target (`quality`):** Originally scored from 0 to 10, converted into a binary target:
   * `1` — High quality (`quality >= 6`): 4,113 samples (63.31%)
   * `0` — Lower quality (`quality < 6`): 2,384 samples (36.69%)
 
@@ -38,9 +35,9 @@ This project combines the red and white variants of the **UCI Wine Quality Datas
   * Lower quality (`0`): mean = `9.871%`, variance = `0.716`
   * High quality (`1`): mean = `10.840%`, variance = `1.495`
 
-## Workflow
+## Pipeline
 
-1. **Data Loading & Target Binarization:** Load and concatenate red and white wine CSVs (`sep=";"`), then bin `quality >= 6` as `1` and `< 6` as `0`.
+1. **Data Loading:** Load and concatenate red and white wine CSVs, then bin `quality >= 6` as `1` and `< 6` as `0`.
 2. **Exploratory Data Analysis (EDA):** Inspect distributions via histograms and feature relationships via a correlation heatmap.
 3. **Train/Test Split:** Stratified 75% training (4,872 samples) / 25% testing (1,625 samples) split (`random_state=42`). Feature scaling is skipped because Gaussian Naive Bayes models each feature's distribution independently, so scaling does not affect class probabilities.
 4. **Model Training & Visualization:** Fit `GaussianNB`, visualize the learned class-conditional Gaussian bell curves for `alcohol`, and evaluate performance on the test set.
